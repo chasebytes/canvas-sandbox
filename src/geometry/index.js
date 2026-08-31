@@ -1,0 +1,16 @@
+export { GEOMETRY_EPSILON } from './internal.js';
+export { Vector2 } from './Vector2.js';
+export { Vector3 } from './Vector3.js';
+export { Size2 } from './Size2.js';
+export { Size3 } from './Size3.js';
+export { Bounds2 } from './Bounds2.js';
+export { Bounds3 } from './Bounds3.js';
+export { Line2 } from './Line2.js';
+export { Rectangle } from './Rectangle.js';
+export { Circle } from './Circle.js';
+export { Polygon } from './Polygon.js';
+export { Vertex3 } from './Vertex3.js';
+export { Edge } from './Edge.js';
+export { Face } from './Face.js';
+export { Triangle } from './Triangle.js';
+export { MeshGeometry } from './MeshGeometry.js';
