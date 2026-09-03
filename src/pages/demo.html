@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050711">
+    <meta name="description" content="An interactive solar system animation built with the Canvas Sandbox library.">
+    <link rel="stylesheet" href="../../styles.css">
+    <title>Orbital Demo · Canvas Sandbox</title>
+</head>
+<body class="demo-page">
+    <header class="site-header">
+        <a class="brand" href="../../index.html" aria-label="Canvas Sandbox home"><span class="brand-mark" aria-hidden="true"></span><span>Canvas Sandbox</span></a>
+        <nav aria-label="Primary navigation">
+            <a class="nav-link" href="../../index.html">Home</a>
+            <a class="nav-link active" href="./demo.html" aria-current="page">Orbital demo</a>
+            <a class="nav-link" href="./snake.html">Snake</a>
+        </nav>
+    </header>
+    <main class="demo-shell">
+        <div class="demo-heading">
+            <div><p class="demo-kicker">Experiment 01 · Sol system</p><h1>Our Solar System</h1></div>
+            <p class="demo-description">Eight worlds moving at their real relative orbital rates. Hover over a planet to inspect it.</p>
+        </div>
+        <section class="canvas-frame solar-system-frame" aria-label="Interactive animated model of the solar system">
+            <canvas id="orbital-canvas"></canvas>
+            <aside id="planet-info" class="planet-info" aria-live="polite">
+                <p id="planet-type">Planetary archive</p>
+                <h2 id="planet-name">Hover a planet</h2>
+                <p id="planet-description">Move across a world to load its profile. Your last selection will remain here.</p>
+                <dl>
+                    <div><dt>Distance</dt><dd id="planet-distance">—</dd></div>
+                    <div><dt>Year</dt><dd id="planet-year">—</dd></div>
+                    <div><dt>Diameter</dt><dd id="planet-diameter">—</dd></div>
+                </dl>
+            </aside>
+            <div class="time-control">
+                <label for="time-scale">Time scale <output id="time-scale-value">30 days / sec</output></label>
+                <input id="time-scale" type="range" min="-1" max="3" value="1.4771" step="0.01">
+            </div>
+            <div class="canvas-label" aria-hidden="true">Log distance scale · Planet sizes illustrative</div>
+        </section>
+        <p class="data-credit">Orbital data from <a href="https://solarsystem.nasa.gov/planet-compare/">NASA Solar System Exploration</a>.</p>
+    </main>
+    <script type="module" src="./demo.js"></script>
+</body>
+</html>

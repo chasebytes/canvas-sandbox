@@ -1,40 +1,11 @@
-import {
-    Canvas2DController
-} from './src/canvas/index.js';
+import { Canvas2DStage } from './src/library/index.js';
+import { FlowFieldBackground } from './src/demo/FlowFieldBackground.js';
 
-import { OrbitalDemo } from './src/demo/OrbitalDemo.js';
-
-const canvasElement =
-    document.querySelector('#main-canvas');
-
-const demo = new OrbitalDemo();
-
-const canvas = new Canvas2DController(
-    canvasElement,
-    {
-        clearBeforeRender: false,
-
-        onUpdate(frame, controller) {
-            demo.update(frame, controller);
-        },
-
-        onRender(ctx, frame, controller) {
-            demo.render(ctx, frame, controller);
-        },
-
-        onError(error) {
-            console.error(
-                'Canvas animation failed:',
-                error
-            );
-        }
-    }
-);
-
-const resizeObserver = new ResizeObserver(() => {
-    canvas.resizeToDisplaySize();
+const canvasElement = document.querySelector('#background-canvas');
+const background = new FlowFieldBackground(canvasElement);
+const stage = new Canvas2DStage(canvasElement, background, {
+    clearBeforeRender: false,
+    onError(error) { console.error('Canvas background failed:', error); }
 });
-
-resizeObserver.observe(canvasElement);
-canvas.resizeToDisplaySize();
-canvas.start();
+stage.start();
+window.addEventListener('pagehide', () => stage.dispose(), { once: true });

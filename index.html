@@ -3,26 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07100e">
+    <meta name="description" content="A playground for HTML canvas experiments and a growing vanilla JavaScript canvas library.">
     <link rel="stylesheet" href="./styles.css">
-    <meta name="theme-color" content="#070b16">
     <title>Canvas Sandbox</title>
 </head>
-<body>
-    <main class="app-shell">
-        <header class="app-header">
-            <div>
-                <p class="eyebrow">Canvas Sandbox</p>
-                <h1>Orbital Playground</h1>
+<body class="home-page">
+    <canvas id="background-canvas" class="background-canvas" aria-hidden="true"></canvas>
+    <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Canvas Sandbox home"><span class="brand-mark" aria-hidden="true"></span><span>Canvas Sandbox</span></a>
+        <nav aria-label="Primary navigation">
+            <a class="nav-link active" href="./index.html" aria-current="page">Home</a>
+            <a class="nav-link" href="./src/pages/demo.html">Orbital demo</a>
+            <a class="nav-link" href="./src/pages/snake.html">Snake</a>
+        </nav>
+    </header>
+    <main class="landing-shell">
+        <section class="hero">
+            <p class="eyebrow">Experiments in two dimensions</p>
+            <h1>Where I go to play with the <span>HTML canvas.</span></h1>
+            <p class="hero-copy">A visual workshop for exploring the canvas API and developing my own reusable JavaScript library for drawing, animation, and geometry.</p>
+            <div class="experiment-list">
+                <a class="primary-link" href="./src/pages/demo.html">
+                    <span><small>Experiment 01</small>Explore the orbital demo</span>
+                    <span class="arrow" aria-hidden="true">&#8599;</span>
+                </a>
+                <a class="primary-link snake-link" href="./src/pages/snake.html">
+                    <span><small>Experiment 02</small>Play Snake</span>
+                    <span class="arrow" aria-hidden="true">&#8599;</span>
+                </a>
             </div>
-            <p class="status"><span></span> Live simulation</p>
-        </header>
-
-        <section class="canvas-frame" aria-label="Animated orbital canvas demo">
-            <canvas id="main-canvas"></canvas>
-            <div class="canvas-label" aria-hidden="true">SYSTEM 01 · GRAVITY FIELD</div>
         </section>
+        <p class="canvas-note" aria-hidden="true">Move your pointer to disturb the field</p>
     </main>
-
     <script type="module" src="./main.js"></script>
 </body>
 </html>

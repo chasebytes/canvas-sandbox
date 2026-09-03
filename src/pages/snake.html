@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050805">
+    <meta name="description" content="A retro arcade Snake game built with the Canvas Sandbox library.">
+    <link rel="stylesheet" href="../../styles.css">
+    <title>Snake · Canvas Sandbox</title>
+</head>
+<body class="snake-page">
+    <header class="site-header arcade-header">
+        <a class="brand" href="../../index.html" aria-label="Canvas Sandbox home"><span class="brand-mark" aria-hidden="true"></span><span>Canvas Sandbox</span></a>
+        <nav aria-label="Primary navigation">
+            <a class="nav-link" href="../../index.html">Home</a>
+            <a class="nav-link" href="./demo.html">Orbital demo</a>
+            <a class="nav-link active" href="./snake.html" aria-current="page">Snake</a>
+        </nav>
+    </header>
+
+    <main class="snake-shell">
+        <section class="arcade-title">
+            <p class="demo-kicker">Experiment 02 · Insert coin</p>
+            <h1 data-text="SNAKE">SNAKE</h1>
+            <p>Eat pixels. Grow longer. Avoid everything else.</p>
+        </section>
+
+        <section class="arcade-cabinet" aria-label="Snake arcade game">
+            <div class="score-bar">
+                <span>Player 1</span>
+                <output id="score" aria-live="polite">000000</output>
+                <span id="game-status">Ready</span>
+            </div>
+            <div class="snake-screen">
+                <canvas id="snake-canvas" aria-label="Snake game board"></canvas>
+            </div>
+            <div class="arcade-controls">
+                <div class="d-pad" aria-label="Direction controls">
+                    <button class="up" type="button" data-direction="up" aria-label="Move up">▲</button>
+                    <button class="left" type="button" data-direction="left" aria-label="Move left">◀</button>
+                    <button class="down" type="button" data-direction="down" aria-label="Move down">▼</button>
+                    <button class="right" type="button" data-direction="right" aria-label="Move right">▶</button>
+                </div>
+                <p><kbd>Arrow keys</kbd> or <kbd>WASD</kbd> to move<br><kbd>Enter</kbd> to pause and restart</p>
+                <button id="start-button" class="start-button" type="button">Start</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./snake.js"></script>
+</body>
+</html>
