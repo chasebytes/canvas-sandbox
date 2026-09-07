@@ -1,0 +1,63 @@
+.labyrinth-page { min-height: 100vh; background: radial-gradient(ellipse at 20% 20%, #17242b, #090e16 65%); color: #e9e9db; }
+.labyrinth-page .site-header, .lab-shell { width: min(1520px, calc(100% - 4rem)); }
+.labyrinth-page .brand-mark { border-color: #ffcd83; box-shadow: 0 0 1rem #ffcd8355; }
+.lab-shell { margin: auto; padding: 2.5rem 0 3rem; }
+.lab-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
+.lab-heading h1 { font-size: clamp(3.5rem, 6vw, 6rem); }
+.lab-heading h1 span, .lab-heading .demo-kicker { color: #ffcd83; }
+.lab-heading > p { color: #98aaa9; line-height: 1.7; margin: 0; }
+.lab-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1.5rem; align-items: start; }
+.lab-board { min-width: 0; border: 1px solid #34424a; border-radius: 12px; background: #090e16; overflow: hidden; box-shadow: 0 24px 80px #0005; }
+.board-caption, .board-readout, .maze-legend, .panel-kicker, .lab-panel label, .speed-label output, .range-labels { font-family: 'DM Mono', monospace; font-size: 0.65rem; }
+.board-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 1rem 1.2rem; color: #9baead; border-bottom: 1px solid #24313c; letter-spacing: 0.1em; text-transform: uppercase; }
+.maze-viewport { position: relative; height: clamp(340px, 57vh, 700px); }
+/* Keep layout responsive when the controller writes logical pixel dimensions inline. */
+#maze-canvas { display: block; width: 100% !important; height: 100% !important; }
+#maze-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; text-align: center; background: radial-gradient(ellipse, #090e16e8, transparent); pointer-events: none; }
+#maze-empty[hidden] { display: none; }
+.empty-symbol { color: #ffcd83; font-size: 3rem; }
+#maze-empty h2 { font-weight: 400; font-size: clamp(1.2rem, 2vw, 1.8rem); margin-bottom: 0; }
+#maze-empty p { color: #8b9d9e; font-size: 0.85rem; }
+.maze-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.25rem; padding: 0.9rem; color: #9baead; }
+.maze-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 0.4rem; }
+.carve-dot { background: #ffcd83; }.retreat-dot { background: #9abbff; }.path-dot { background: #50756a; }
+#maze-progress { display: block; width: 100%; height: 3px; border: 0; background: #202f39; accent-color: #ffcd83; }
+#maze-progress::-webkit-progress-bar { background: #202f39; }#maze-progress::-webkit-progress-value { background: #ffcd83; }
+.board-readout { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; color: #9baead; }
+#maze-status { color: #ffcd83; }
+.lab-panel { padding: 0.3rem 0.2rem; }
+.panel-kicker { color: #ffcd83; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0; }
+.lab-panel h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 500; margin: 0.8rem 0; }
+.algorithm-copy { font-size: 0.86rem; line-height: 1.7; color: #a1afad; margin-bottom: 1.6rem; }
+.lab-panel label { display: block; color: #c1ceca; margin-bottom: 0.5rem; }
+.dimension-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+.lab-panel select, .lab-panel input:not([type=range]):not([type=checkbox]) { display: block; width: 100%; min-width: 0; border: 1px solid #3b4b53; border-radius: 5px; background: #101b24; color: #e9e9db; font: 0.85rem 'DM Mono', monospace; padding: 0.75rem; }
+.dimension-fields input { margin-top: 0.5rem; }
+.seed-field { display: flex; gap: 0.4rem; }
+.lab-panel button { border: 1px solid #3b4b53; border-radius: 5px; background: #18252e; color: #e9e9db; padding: 0.75rem; font: inherit; cursor: pointer; }
+.seed-field button { font-size: 1.25rem; padding: 0 0.8rem; }
+.lab-panel button:hover:enabled { border-color: #ffcd83; }
+.lab-panel button:disabled { opacity: 0.4; cursor: default; }
+.lab-panel :is(input, button, select):focus-visible { outline: 2px solid #ffcd83; outline-offset: 3px; }
+.field-note { font-size: 0.7rem; line-height: 1.6; color: #8e9e9f; }
+.speed-label { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1.4rem; }
+.speed-label output { color: #ffcd83; }
+#build-speed { width: 100%; margin: 0.5rem 0; accent-color: #ffcd83; }
+.range-labels { display: flex; justify-content: space-between; color: #8e9e9f; }
+.lab-panel .generate-button { display: flex; justify-content: space-between; width: 100%; margin: 1.5rem 0 0.6rem; background: #ffcd83; color: #171a1b; border-color: #ffcd83; font-weight: 600; padding: 0.95rem; }
+.playback-buttons { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.5rem; font-size: 0.78rem; }
+.lab-footnote { border-top: 1px solid #34424a; margin-top: 1.4rem; padding-top: 1.1rem; font-size: 0.75rem; line-height: 1.7; }
+.lab-footnote p { margin-bottom: 0; color: #8e9e9f; }
+@media (max-width: 1000px) { .lab-workspace { grid-template-columns: minmax(0, 1fr) 250px; gap: 1rem; } }
+@media (max-width: 760px) {
+    .labyrinth-page .site-header, .lab-shell { width: calc(100% - 1.5rem); }
+    .lab-heading { display: block; }.lab-heading > p { margin-top: 1rem; font-size: 0.85rem; }
+    .lab-workspace { grid-template-columns: 1fr; }.lab-panel { padding: 1rem 0.5rem; }
+    .maze-viewport { height: 380px; }.board-readout { font-size: 0.6rem; }
+}
+
+.lab-panel .openings-control { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.2rem; font-size: 0.78rem; cursor: pointer; }
+.openings-control input { width: 1rem; height: 1rem; accent-color: #ffcd83; }
+.export-controls { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid #34424a; }
+.export-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+#export-status:empty { display: none; }

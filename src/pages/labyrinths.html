@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e16">
+    <meta name="description" content="Watch recursive backtracking, Prim’s, and Kruskal’s build seeded mazes, one passage at a time.">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="./labyrinths.css">
+    <title>Labyrinths · Canvas Sandbox</title>
+</head>
+<body class="labyrinth-page">
+    <header class="site-header">
+        <a class="brand" href="../../index.html" aria-label="Canvas Sandbox home"><span class="brand-mark" aria-hidden="true"></span><span>Canvas Sandbox</span></a>
+        <nav aria-label="Primary navigation">
+            <a class="nav-link" href="../../index.html">Home</a>
+            <a class="nav-link" href="./demo.html">Orbital demo</a>
+            <a class="nav-link" href="./snake.html">Snake</a>
+            <a class="nav-link active" href="./labyrinths.html" aria-current="page">Labyrinths</a>
+        </nav>
+    </header>
+    <main class="lab-shell">
+        <div class="lab-heading">
+            <div><p class="demo-kicker">Experiment 03 · Procedural spaces</p><h1>Labyrinths<span>.</span></h1></div>
+            <p>A thousand decisions.<br>One way between any two points.</p>
+        </div>
+        <div class="lab-workspace">
+            <section class="lab-board" aria-label="Maze construction">
+                <div class="board-caption"><span>Construction field</span><span id="maze-spec">Awaiting generation</span></div>
+                <div class="maze-viewport">
+                    <canvas id="maze-canvas" aria-label="Animated maze; generation progress is described below"></canvas>
+                    <div id="maze-empty"><span class="empty-symbol" aria-hidden="true">⌘</span><h2>Order, carved from possibility.</h2><p>Choose your parameters. Generate a path.</p></div>
+                </div>
+                <div class="maze-legend"><span><i class="carve-dot"></i><span id="legend-carve">Carving</span></span><span><i class="retreat-dot"></i><span id="legend-secondary">Backtracking</span></span><span><i class="path-dot"></i><span id="legend-structure">Active path</span></span></div>
+                <progress id="maze-progress" value="0" max="100" aria-label="Passages carved"></progress>
+                <div class="board-readout"><span id="maze-status" role="status">Ready to generate</span><span id="maze-count">0 passages carved</span></div>
+            </section>
+            <aside class="lab-panel">
+                <form id="maze-form">
+                    <p class="panel-kicker">Generation method</p>
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm" aria-describedby="algorithm-help">
+                        <option value="backtracker">Recursive backtracker</option>
+                        <option value="prim">Prim’s</option>
+                        <option value="kruskal">Kruskal’s</option>
+                    </select>
+                    <p id="algorithm-help" class="field-note">Applied when you click Generate.</p>
+                    <p class="algorithm-copy">Go deeper. Reach a dead end. Retrace your steps and try another direction. Long corridors emerge from a simple rule.</p>
+                    <div class="dimension-fields">
+                        <label>Columns<input id="columns" type="number" min="2" max="100" value="36" required></label>
+                        <label>Rows<input id="rows" type="number" min="2" max="100" value="24" required></label>
+                    </div>
+                    <label for="seed">Seed</label>
+                    <div class="seed-field"><input id="seed" type="text" value="thread-of-ariadne" maxlength="100" required spellcheck="false"><button id="shuffle-seed" type="button" aria-label="Choose a new random seed" title="Choose a new seed">↻</button></div>
+                    <p class="field-note">Same algorithm, seed & dimensions. Same maze.</p>
+                    <label class="openings-control"><input id="maze-openings" type="checkbox"> Entrance &amp; exit</label>
+                    <p class="field-note">Opens the upper-left and lower-right edges. Applies to the canvas and exports.</p>
+                    <div class="speed-label"><label for="build-speed">Build speed</label><output id="speed-value" for="build-speed">120 steps / sec</output></div>
+                    <input id="build-speed" type="range" min="1" max="4" step="0.01" value="2.07918">
+                    <div class="range-labels"><span>Observe</span><span>Accelerate</span></div>
+                    <button class="generate-button" type="submit">Generate <span aria-hidden="true">↗</span></button>
+                    <div class="playback-buttons"><button id="pause-maze" type="button" disabled>Pause</button><button id="finish-maze" type="button" disabled>Finish instantly</button></div>
+                    <p class="field-note">Generate starts a fresh run. Speed changes apply live.</p>
+                </form>
+                <section class="export-controls" aria-label="Export maze">
+                    <label for="export-format">Export completed maze</label>
+                    <div class="export-row">
+                        <select id="export-format">
+                            <option value="png">PNG image</option>
+                            <option value="svg">SVG vector</option>
+                            <option value="print">Print / PDF</option>
+                        </select>
+                        <button id="export-maze" type="button" disabled>Export</button>
+                    </div>
+                    <p class="field-note">Clean walls on white, without construction highlights. Available when the maze is complete.</p>
+                    <p id="export-status" class="field-note" role="status"></p>
+                </section>
+                <div class="lab-footnote"><span>One connected maze. No loops.</span><p>Every cell is reachable through a unique path. <span id="algorithm-note">The glowing trace shows the generator’s current route, not a solution.</span></p></div>
+            </aside>
+        </div>
+    </main>
+    <script type="module" src="./labyrinths.js"></script>
+</body>
+</html>
