@@ -1,92 +1,126 @@
 # Canvas Sandbox
 
-A visual workshop for exploring the HTML Canvas API and building a reusable JavaScript library for drawing, animation, geometry, and input. This portfolio project pairs interactive browser experiments with the code that supports them.
+A visual workshop for exploring the HTML Canvas API and growing a reusable JavaScript library for drawing, animation, geometry, input, and procedural generation.
 
 **[Explore the live site →](https://chasebytes.github.io/canvas-sandbox/)**
 
-Built with vanilla JavaScript, native ES modules, HTML, and CSS. The site runs directly on GitHub Pages with no framework, bundler, or runtime dependencies.
+Canvas Sandbox is a portfolio project built with vanilla JavaScript, native ES modules, HTML, and CSS. It runs directly on GitHub Pages with no framework, bundler, install step, or runtime dependencies.
 
-## Explore the experiments
+## Experiments
 
-| Experiment | What to try | What it demonstrates |
-| --- | --- | --- |
-| [Interactive flow field](https://chasebytes.github.io/canvas-sandbox/) | Move your pointer through the landing page to disturb the particles. | Procedural motion, pointer interaction, additive blending, and persistent trails. |
-| [Orbital demo](https://chasebytes.github.io/canvas-sandbox/src/pages/demo.html) | Hover over a planet to inspect its profile, then adjust the time scale. | Data-driven animation, hit testing, responsive composition, and canvas-to-DOM interaction. |
-| [Snake](https://chasebytes.github.io/canvas-sandbox/src/pages/snake.html) | Steer with arrow keys, WASD, or the on-screen D-pad. Use Enter or the Start/Pause button to start, pause, resume, or restart after game over. | Grid-based gameplay, timed movement, keyboard state tracking, and score/state feedback. |
+### [Interactive flow field](https://chasebytes.github.io/canvas-sandbox/)
 
-The orbital demo uses the eight planets' relative orbital periods, with logarithmic distance scaling and illustrative planet sizes. It is a stylized visualization; its data source is credited on the demo page.
+The landing page is itself an experiment. Move the pointer through the background to disturb the particles and their persistent trails.
 
-The [Labyrinths](https://chasebytes.github.io/canvas-sandbox/src/pages/labyrinths.html) experiment builds seeded mazes with recursive backtracking, randomized Prim’s, and randomized Kruskal’s. Choose an algorithm, rows, columns, and seed, then watch it carve and retrace its path. Build speed, pause/resume, and instant completion control playback without changing the resulting maze. The generators run independently of the canvas: backtracking uses an explicit stack, Prim’s grows an edge frontier, and Kruskal’s joins disjoint regions. Each has its own construction highlights. Optional entrance and exit openings appear on the canvas and in exports. Completed mazes can be downloaded as PNG or SVG, or opened in a print view to save as PDF through the browser. Exports use clean walls on white without animation overlays.
+**Demonstrates:** procedural motion, pointer interaction, additive blending, responsive canvas sizing, and animation lifecycle management.
 
-## Design and structure
+### [Orbital demo](https://chasebytes.github.io/canvas-sandbox/src/pages/demo.html)
 
-The experiments share infrastructure while keeping their own behavior and presentation. A page creates a scene, connects its controls, and hands the scene to a `Canvas2DStage`.
+A stylized, data-driven model of the solar system. Hover over a planet to inspect its profile and adjust the time scale to change the simulation speed.
 
-- **Canvas lifecycle:** `CanvasController` owns the animation loop, frame timing, and canvas sizing. `Canvas2DController` adds the 2D context, drawing defaults, and clearing behavior.
-- **Scene composition:** `Canvas2DStage` connects a scene's required `render` method and optional `update`, `resize`, and `dispose` methods to the controller. It observes size changes and coordinates cleanup.
-- **Display sizing:** Controllers account for device pixel ratio so scenes can draw in logical coordinates while using a sharper backing buffer.
-- **Reusable input and geometry:** Keyboard and pointer trackers expose input state; geometry modules provide vectors, bounds, shapes, and mesh primitives independently of the demo pages.
-- **Page integration:** Page modules connect scene callbacks to HTML controls and dispose their stages on `pagehide`, releasing animation and scene resources.
+**Demonstrates:** scene composition, hit testing, canvas-to-DOM interaction, responsive layouts, and animation driven by structured data. Orbital periods are relative, distances use logarithmic scaling, and planet sizes are illustrative rather than physically scaled.
 
-The library also includes a WebGL controller and configuration types. The current showcase scenes use Canvas 2D.
+### [Snake](https://chasebytes.github.io/canvas-sandbox/src/pages/snake.html)
 
-```text
-index.html              Landing page and experiment links
-main.js                 Flow-field scene setup
-styles.css              Shared site and demo styling
-src/
-  library/
-    canvas/             Controllers, configuration, frame data, and stage
-    geometry/           2D and 3D geometry primitives
-    input/              Keyboard and pointer tracking
-    math/               Seeded numeric helpers and random streams
-    maze/               Generators, wall geometry, canvas drawing, and SVG export
-    index.js            Public library exports
-  demo/                 Scenes, playback, rendering effects, and algorithm descriptions
-  pages/                Experiment HTML and page integration modules
-tests/
-  input/                Keyboard tracker behavior
-  demo/                 Solar-system data checks
-```
+A complete retro arcade game with keyboard and touch controls, scoring, acceleration, pausing, and restart behavior. Steer with the arrow keys, WASD, or the on-screen D-pad; use Enter, Space, or the Start/Pause button to control the game.
 
-Start with [the landing-page setup](main.js) for a small example of scene composition, [Canvas2DStage](src/library/canvas/Canvas2DStage.js) for lifecycle ownership, or [SnakeGame](src/demo/SnakeGame.js) for a complete interactive scene.
+**Demonstrates:** grid-based gameplay, fixed-step movement, input-state tracking, collision handling, and UI feedback driven by scene state.
+
+### [Labyrinths](https://chasebytes.github.io/canvas-sandbox/src/pages/labyrinths.html)
+
+A seeded maze generator that treats construction as the performance rather than revealing only the final result. Choose recursive backtracking, randomized Prim's, or randomized Kruskal's; configure the grid and seed; then pause, resume, accelerate, or instantly finish the build.
+
+Completed mazes can include entrance and exit openings and be exported as PNG or SVG. A print view supports saving to PDF through the browser. Canvas and export rendering share the same wall geometry, so the generated result stays consistent across formats.
+
+**Demonstrates:** incremental algorithms, deterministic generation, playback orchestration, disjoint-set construction, shared rendering geometry, and browser-native export.
 
 ## Run locally
 
-Serve the repository root with a static HTTP server. For example, with Python 3 installed:
+Serve the repository root with any static HTTP server. For example, with Python 3:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://localhost:8000) in a modern browser. Use HTTP instead of opening the HTML files directly so the browser can load ES modules correctly. There is no install or build step.
+Then open [localhost:8000](http://localhost:8000). Use HTTP rather than opening the HTML files directly so the browser can load the ES modules correctly.
 
-## Tests
+## How it is organized
 
-With Node.js installed, run the built-in test runner from the repository root:
+The project separates reusable browser primitives from showcase-specific scenes and page wiring:
 
-```sh
-node --test
+```text
+index.html              Landing page and experiment index
+main.js                 Landing-page flow-field setup
+styles.css              Shared site styling
+src/
+  library/
+    canvas/             Canvas lifecycle, sizing, stages, and export helpers
+    geometry/           2D and 3D geometry primitives
+    input/              Keyboard and pointer state tracking
+    math/               Seeded random-number helpers
+    maze/               Maze models, generators, drawing, and SVG serialization
+    index.js            Public library surface
+  demo/                 Experiment scenes, renderers, and domain data
+  pages/                HTML, styles, controls, and page-level integration
+tests/
+  demo/                 Maze and solar-system behavior
+  input/                Keyboard-tracker behavior
 ```
 
-`npm test` runs the same command. The current tests cover keyboard press/release tracking, repeat handling, reset and disposal, planet ordering and Earth's distance/period baseline, and maze connectivity, wall consistency, reproducibility, playback behavior, and shared canvas/export geometry. Visual rendering and full gameplay are checked interactively in the browser.
+The ownership chain is intentionally small:
 
-## Project status
+1. A page module creates a scene and connects its DOM controls.
+2. `Canvas2DStage` connects that scene to a `Canvas2DController`.
+3. The controller owns sizing, device-pixel-ratio scaling, frame timing, and the animation loop.
+4. The stage forwards `update`, `render`, and `resize` calls, then coordinates cleanup on `pagehide`.
 
-An evolving collection of canvas experiments and a growing shared library. The live showcase currently includes the flow field, orbital demo, Snake, and Labyrinths; `drawing.html` is an empty placeholder for future work.
+Scenes only require `render`; they can add `update`, `resize`, and `dispose` when needed. The library also includes a WebGL controller and configuration types, although the current experiments use Canvas 2D.
 
-## License
+Good starting points are [the landing-page composition](main.js), [Canvas2DStage](src/library/canvas/Canvas2DStage.js), and [SnakeGame](src/demo/SnakeGame.js).
 
-[MIT](LICENSE) · Copyright © 2026 Chase Wille
+## Reusing the library
 
-### Reusing maze generation
+Public modules are re-exported through `src/library/index.js`. Most APIs can be imported directly into another browser module without page-specific dependencies.
+
+For example, maze generators expose incremental `step()` calls for animation while remaining independent of the canvas:
 
 ```js
 import { Prim, mazeToSvg } from './src/library/index.js';
 
 const maze = new Prim({ columns: 36, rows: 24, seed: 'ariadne' });
-while (!maze.done) maze.step();
+
+while (!maze.done) {
+  maze.step();
+}
+
 const svg = mazeToSvg(maze, { openings: true });
 ```
 
-Use incremental `step()` calls for animation, or run to completion for export. Openings are a presentation option: the underlying wall data and seeded generation remain unchanged. SVG serialization is DOM-independent; PNG encoding and the print view run in the browser.
+Entrance and exit openings are presentation options; they do not mutate the generated maze. SVG serialization is DOM-independent, while PNG encoding and the print workflow use browser APIs.
+
+## Tests
+
+Run the test suite with Node.js:
+
+```sh
+node --test
+```
+
+`npm test` invokes the same command when npm is available. The suite uses Node's built-in test runner and covers:
+
+- keyboard state, repeat handling, reset, and disposal;
+- solar-system ordering and Earth-relative data baselines;
+- maze connectivity, acyclic structure, boundaries, and invalid dimensions;
+- seeded reproducibility and playback independence;
+- consistent wall geometry across canvas and SVG output; and
+- export openings without mutation of maze state.
+
+Visual rendering, responsive behavior, downloads, and full gameplay are verified interactively in the browser.
+
+## Project status
+
+Canvas Sandbox is an evolving collection of experiments and a growing shared library. The current showcase includes the flow field, orbital demo, Snake, and Labyrinths. `drawing.html` remains a placeholder for a future experiment.
+
+## License
+
+[MIT](LICENSE) · Copyright © 2026 Chase Wille
