@@ -4,7 +4,7 @@ export class WebGLCanvasConfiguration extends CanvasConfiguration {
     constructor({
         webglVersion = 2,
         contextAttributes = {},
-        clearColor = [0, 0, 0, 0],
+        clearColor = [0, 0, 0, 0], // transparent by default so the canvas composites over the page background
         clearDepth = 1,
         enableDepthTest = true,
         ...configuration

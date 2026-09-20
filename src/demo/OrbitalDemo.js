@@ -76,17 +76,23 @@ export class OrbitalDemo {
     }
 
     #layoutPlanet(planet, centerX, centerY, maxRadiusX, scale) {
+        // True-to-scale AU distances would crowd Mercury-Mars into a few pixels while Neptune sits off-canvas;
+        // a log curve keeps every orbit visible and legibly spaced instead.
         const distanceRatio = 0.1 + 0.9 * Math.log1p(planet.distanceAu) / DISTANCE_SCALE_MAX;
         const radiusX = maxRadiusX * distanceRatio;
         const radiusY = radiusX * ORBIT_FLATTENING;
         const orbitDays = planet.orbitalPeriodYears * EARTH_YEAR_DAYS;
+        // Periods are relative to each other (via orbitalPeriodYears), not tied to a real calendar date.
         const angle = planet.phase + this.#simulationDays / orbitDays * TAU;
         const position = this.#projectOrbit(centerX, centerY, radiusX, radiusY, angle);
+        // Same log-compression trick for size: Jupiter is ~29x Mercury's diameter, which would dwarf the inner planets to invisibility on a linear scale.
         const sizeRatio = Math.log(planet.diameterKm / 4879 + 1) / Math.log(142984 / 4879 + 1);
         const radius = (3.2 + sizeRatio * 9.2) * scale;
         return { planet, centerX, centerY, radiusX, radiusY, angle, radius, ...position };
     }
 
+    // Flattening the ellipse and rotating the whole plane by a fixed tilt fakes a 3D perspective
+    // on a 2D canvas without an actual camera transform.
     #projectOrbit(centerX, centerY, radiusX, radiusY, angle) {
         const orbitX = Math.cos(angle) * radiusX;
         const orbitY = Math.sin(angle) * radiusY;
@@ -175,6 +181,7 @@ export class OrbitalDemo {
 
     #drawTrail(ctx, layout) {
         const orbitDays = layout.planet.orbitalPeriodYears * EARTH_YEAR_DAYS;
+        // Default to a forward-trailing direction when time is paused, so the trail doesn't collapse to a single point.
         const direction = this.#daysPerSecond === 0 ? 1 : Math.sign(this.#daysPerSecond);
         ctx.save();
         for (let trail = 1; trail <= 10; trail++) {

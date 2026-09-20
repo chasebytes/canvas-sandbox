@@ -26,6 +26,8 @@ export class CanvasConfiguration {
             );
         }
 
+        // Validated eagerly (rather than left to fail later inside the render
+        // loop) so a bad configuration surfaces immediately at construction.
         if (!Number.isFinite(maxDeltaTime) || maxDeltaTime <= 0) {
             throw new RangeError(
                 'maxDeltaTime must be greater than zero.'

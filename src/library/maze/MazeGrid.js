@@ -20,9 +20,18 @@ export class MazeGrid {
         this.seed = String(seed);
         this.walls = new Uint8Array(columns * rows).fill(15);
         this.visited = new Uint8Array(columns * rows);
+        this.visitedCount = 0;
         this.passages = 0;
         this.done = false;
         this.random = createSeededRandom(this.seed);
+    }
+
+    // Backtracker and Prim both grow a tree from a start cell and need this pair kept in sync;
+    // pulling it up here avoids duplicating it in each subclass. Kruskal marks everything
+    // visited up front instead, so it never calls this.
+    visit(cell) {
+        this.visited[cell] = 1;
+        this.visitedCount++;
     }
 
     neighbors(cell) {
@@ -34,6 +43,7 @@ export class MazeGrid {
         });
     }
 
+    // Opposite walls are cleared together so adjacent cells always agree on whether a passage exists.
     carve({ from, next, wall, opposite }) {
         this.walls[from] &= ~wall;
         this.walls[next] &= ~opposite;

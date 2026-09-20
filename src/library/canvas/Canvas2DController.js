@@ -22,17 +22,10 @@ export class Canvas2DController extends CanvasController {
             );
         }
 
-        const width =
-            resolvedConfiguration.width ??
-            canvas.clientWidth;
-
-        const height =
-            resolvedConfiguration.height ??
-            canvas.clientHeight;
-
-        if (width > 0 && height > 0) {
-            this.resize(width, height);
-        }
+        // Reuse the base class's display-size logic instead of duplicating it here;
+        // it already knows how to fall back to clientWidth/clientHeight and skip a
+        // zero-sized canvas.
+        this.resizeToDisplaySize();
     }
 
     get context() {
@@ -40,6 +33,9 @@ export class Canvas2DController extends CanvasController {
     }
 
     onResize(width, height, pixelRatio) {
+        // setTransform (not scale) so repeated resizes replace the scale rather
+        // than compounding it — the backing buffer's pixel dimensions already
+        // include the ratio, so drawing code can keep working in CSS pixels.
         this.ctx.setTransform(
             pixelRatio,
             0,
@@ -67,6 +63,9 @@ export class Canvas2DController extends CanvasController {
     clear() {
         this.ctx.save();
 
+        // clearRect is clipped by the current transform, so reset to identity
+        // first to guarantee the whole backing buffer (in device pixels) is
+        // cleared regardless of the pixel-ratio scale applied in onResize.
         this.ctx.setTransform(1, 0, 0, 1, 0, 0);
 
         this.ctx.clearRect(

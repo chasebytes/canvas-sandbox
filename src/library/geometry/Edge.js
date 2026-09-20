@@ -18,6 +18,8 @@ export class Edge {
             );
         }
 
+        // Storing indices in sorted order makes `key` order-independent, so two faces that
+        // share an edge in opposite winding directions still collapse to the same edge.
         this.vertexA = Math.min(
             vertexA,
             vertexB

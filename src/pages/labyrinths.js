@@ -56,6 +56,8 @@ find('#shuffle-seed').addEventListener('click', () => {
     find('#seed').value = crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
 });
 find('#build-speed').addEventListener('input', event => {
+    // Same exponential mapping as the orbital time-scale slider, so a small drag range covers a
+    // useful spread from a slow crawl to an effectively-instant build.
     scene.speed = Math.round(10 ** Number(event.target.value));
     find('#speed-value').value = `${scene.speed.toLocaleString()} steps / sec`;
 });
@@ -63,6 +65,7 @@ find('#maze-openings').addEventListener('change', event => {
     scene.openings = event.target.checked;
 });
 exportButton.addEventListener('click', async () => {
+    // Guard against a second click firing mid-export (e.g. a fast double-click before the button disables).
     if (exporting || scene.state !== 'complete') return;
     exporting = true;
     exportButton.disabled = true;

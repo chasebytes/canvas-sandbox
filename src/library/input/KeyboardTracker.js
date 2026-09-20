@@ -25,6 +25,8 @@ export class KeyboardTracker {
         this.#onKeyDown = (event) => {
             if (this.#shouldIgnore(event)) return;
             if (this.#preventDefaultCodes.has(event.code)) event.preventDefault();
+            // Auto-repeat keydown events (and a key already tracked as down) are
+            // ignored so "pressed" reflects the edge, not every OS repeat tick.
             if (event.repeat || this.#down.has(event.code)) return;
             this.#down.add(event.code);
             this.#pressed.add(event.code);
@@ -35,6 +37,8 @@ export class KeyboardTracker {
             this.#down.delete(event.code);
             this.#released.add(event.code);
         };
+        // Losing window focus (alt-tab, devtools, etc.) means keyup events for
+        // currently-down keys may never arrive, so treat blur as "release everything".
         this.#onBlur = () => this.reset();
 
         this.#target.addEventListener('keydown', this.#onKeyDown);
@@ -51,6 +55,9 @@ export class KeyboardTracker {
     wasPressed(...codes) { return codes.some(code => this.#pressed.has(code)); }
     wasReleased(...codes) { return codes.some(code => this.#released.has(code)); }
 
+    // pressed/released are edge sets meant to be read once per game-loop tick;
+    // callers call this after consuming them so the next frame starts clean
+    // instead of re-reporting the same edge forever.
     endFrame() {
         this.#pressed.clear();
         this.#released.clear();
@@ -70,6 +77,8 @@ export class KeyboardTracker {
         this.#disposed = true;
     }
 
+    // Lets a page host both gameplay and ordinary form fields without game
+    // shortcuts (e.g. arrow keys, space) hijacking text input.
     #shouldIgnore(event) {
         if (!this.#ignoreEditableTargets) return false;
         const tagName = event.target?.tagName?.toLowerCase();

@@ -46,6 +46,9 @@ export class PointerTracker {
         this.#eventTarget.addEventListener('pointerdown', this.#onPointerDown, { passive: true });
         this.#eventTarget.addEventListener('pointerup', this.#onPointerUp, { passive: true });
         this.#eventTarget.addEventListener('pointercancel', this.#onPointerUp, { passive: true });
+        // Bound to the document rather than the target element so "active"
+        // turns off only when the pointer truly leaves the viewport, not when
+        // it merely passes over a child/sibling element.
         this.#documentElement.addEventListener('pointerleave', this.#onPointerLeave);
         element.ownerDocument.defaultView.addEventListener('blur', this.#onBlur);
     }
@@ -55,6 +58,9 @@ export class PointerTracker {
     get pressedButtons() { return new Set(this.#pressedButtons); }
     get releasedButtons() { return new Set(this.#releasedButtons); }
 
+    // Recomputed from the raw client coordinates on every read (rather than
+    // cached at move time) so it stays correct across scrolling/layout shifts
+    // that happen between pointer events without needing their own listener.
     get position() {
         const bounds = this.#element.getBoundingClientRect();
         return { x: this.#clientX - bounds.left, y: this.#clientY - bounds.top };

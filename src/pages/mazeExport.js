@@ -2,6 +2,8 @@ import { drawMazeWalls, drawMazeOpenings, mazeToSvg, canvasToBlob } from '../lib
 
 /** Render the completed model, never a screenshot of transient construction effects. */
 export async function exportMaze(maze, { format, openings, algorithm }) {
+    // openings only changes how walls are drawn (see drawMazeOpenings) — it never mutates the maze
+    // itself, so the same generated model can be exported with or without entrance/exit cuts.
     if (!maze.done) throw new Error('Finish generating the maze before exporting.');
     const seed = maze.seed.replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 50) || 'maze';
     const filename = `labyrinth-${algorithm}-${maze.columns}x${maze.rows}-${seed}${openings ? '-open' : ''}`;
@@ -16,6 +18,7 @@ export async function exportMaze(maze, { format, openings, algorithm }) {
     if (format !== 'png') throw new RangeError('Unsupported export format.');
     const cellSize = 24;
     const canvas = document.createElement('canvas');
+    // +2 cells of margin on each dimension keeps outer walls from being clipped at the canvas edge.
     canvas.width = (maze.columns + 2) * cellSize;
     canvas.height = (maze.rows + 2) * cellSize;
     const context = canvas.getContext('2d');

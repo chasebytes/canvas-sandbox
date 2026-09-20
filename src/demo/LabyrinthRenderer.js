@@ -22,10 +22,14 @@ export function renderLabyrinth(ctx, view, controller) {
     ctx.globalAlpha = view.reveal;
     for (let cell = 0; cell < maze.walls.length; cell++) {
         if (!maze.visited[cell]) continue;
+        // regionOf only exists on union-find generators (Kruskal); the golden-angle multiplier spreads
+        // region ids across the hue wheel so adjacent regions rarely land on similar colors.
         ctx.fillStyle = maze.regionOf && view.state !== 'complete'
             ? `hsl(${maze.regionOf(cell) * 137.508 % 360} 32% 23%)` : '#152c35';
         ctx.fillRect(left + cell % maze.columns * cellSize, top + Math.floor(cell / maze.columns) * cellSize, cellSize, cellSize);
     }
+    // These instrumentation fields (frontier, stack, regionOf) are algorithm-specific and optional on the maze
+    // model; the renderer just draws whichever ones are present rather than knowing which algorithm is active.
     if (maze.frontier && view.state !== 'complete') {
         ctx.fillStyle = '#50756a';
         for (let cell = 0; cell < maze.frontier.length; cell++) {

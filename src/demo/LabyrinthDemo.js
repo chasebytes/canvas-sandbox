@@ -15,6 +15,8 @@ export class LabyrinthDemo {
     }
 
     generate({ algorithm = 'backtracker', ...parameters } = {}) {
+        // The algorithm's generation logic (Backtracker/Prim/Kruskal, from the maze library) is fully
+        // independent of this scene's playback/rendering concerns — swapping algorithms is just swapping the Generator class.
         const definition = getAlgorithm(algorithm);
         this.maze = new definition.Generator(parameters);
         this.algorithm = algorithm;
@@ -34,6 +36,8 @@ export class LabyrinthDemo {
 
     finish() {
         if (!this.maze || this.maze.done) return;
+        // Drains the same step() calls the animation loop would have made, just without waiting between them —
+        // the finished maze is identical whether it was watched or skipped.
         while (!this.maze.done) this.lastEvent = this.maze.step();
         this.complete();
         this.onChange(this);
@@ -51,6 +55,8 @@ export class LabyrinthDemo {
         if (this.state !== 'building') return;
         this.reveal = Math.min(1, this.reveal + frame.deltaTime * 2.5);
         if (this.reveal < 1) return;
+        // Same accumulator pattern as fixed-step games: convert elapsed time into a whole number of
+        // maze.step() calls so build speed (steps/sec) stays independent of frame rate.
         this.budget += frame.deltaTime * this.speed;
         let changed = false;
         while (this.budget >= 1 && !this.maze.done) {

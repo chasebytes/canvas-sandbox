@@ -20,6 +20,7 @@ const stage = new Canvas2DStage(canvasElement, game, {
 });
 
 for (const button of document.querySelectorAll('[data-direction]')) {
+    // pointerdown (not click) so touch/mouse/pen all register a turn immediately, without waiting for release.
     button.addEventListener('pointerdown', () => game.queueDirection(button.dataset.direction));
 }
 startButton.addEventListener('click', () => game.toggle());

@@ -77,6 +77,9 @@ export class CanvasController {
         this.#height = height;
         this.#pixelRatio = ratio;
 
+        // CSS size stays in layout pixels so the element occupies the space the
+        // page expects; the backing buffer is scaled up by the device pixel
+        // ratio so drawing stays sharp on high-DPI screens.
         this.canvas.style.width = `${width}px`;
         this.canvas.style.height = `${height}px`;
 
@@ -106,6 +109,9 @@ export class CanvasController {
                 ? window.devicePixelRatio || 1
                 : 1;
 
+        // Skip the reallocation when nothing actually changed; resize() replaces
+        // the backing buffer, which would otherwise clear the canvas every time
+        // this is polled (e.g. from a ResizeObserver callback).
         if (
             width === this.width &&
             height === this.height &&
@@ -190,6 +196,9 @@ export class CanvasController {
         const rawDeltaTime =
             (timestamp - this.#previousFrameAt) / 1000;
 
+        // Clamp so a stalled tab (backgrounded, breakpoint hit, etc.) doesn't
+        // hand the scene a huge deltaTime on the next frame and cause a jump;
+        // rawDeltaTime is still passed through for callers that want the truth.
         this.deltaTime = Math.min(
             rawDeltaTime,
             this.configuration.maxDeltaTime
@@ -227,6 +236,9 @@ export class CanvasController {
                 return;
             }
 
+            // Re-throw asynchronously so it still surfaces as an unhandled error
+            // (visible in the console/onerror) without unwinding through
+            // requestAnimationFrame's own caller.
             setTimeout(() => {
                 throw error;
             });

@@ -36,6 +36,8 @@ export class MeshGeometry {
     }
 
     get edges() {
+        // Adjacent faces each emit the edge they share; keying by Edge.key (vertex-order
+        // independent) collapses those duplicates down to one edge per shared boundary.
         const uniqueEdges = new Map();
 
         for (const face of this.faces) {

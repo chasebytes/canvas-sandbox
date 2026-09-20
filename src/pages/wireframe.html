@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070d0b">
+    <meta name="description" content="Explore STL and OBJ models as glowing wireframes. A local, interactive WebGL experiment built with the Canvas Sandbox library.">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="./wireframe.css">
+    <title>Wireframe Rendering · Canvas Sandbox</title>
+</head>
+<body class="wireframe-page">
+    <header class="site-header">
+        <a class="brand" href="../../index.html" aria-label="Canvas Sandbox home"><span class="brand-mark" aria-hidden="true"></span><span>Canvas Sandbox</span></a>
+        <nav aria-label="Primary navigation">
+            <a class="nav-link" href="../../index.html">Home</a>
+            <a class="nav-link" href="./demo.html">Orbital demo</a>
+            <a class="nav-link" href="./snake.html">Snake</a>
+            <a class="nav-link" href="./labyrinths.html">Labyrinths</a>
+            <a class="nav-link active" href="./wireframe.html" aria-current="page">Wireframe Rendering</a>
+        </nav>
+    </header>
+    <main class="wire-shell">
+        <div class="wire-heading">
+            <div><p class="demo-kicker">Experiment 04 · Form &amp; structure</p><h1>Wireframe Rendering<span>.</span></h1></div>
+            <p>Every surface has a skeleton.<br>Take a closer look.</p>
+        </div>
+        <div class="wire-workspace">
+            <section class="wire-board" aria-label="Model viewer" id="drop-zone">
+                <div class="wire-caption"><span><i></i> Geometry viewport</span><span>Orthographic / X-ray</span></div>
+                <div class="wire-viewport" id="viewport">
+                    <canvas id="wire-canvas" tabindex="0" aria-label="Interactive wireframe model" aria-describedby="gesture-help"></canvas>
+                    <span class="viewport-tag" aria-hidden="true">X / Y / Z &nbsp; · &nbsp; DRAG TO EXPLORE</span>
+                    <div class="drop-overlay" aria-hidden="true">Drop an STL or OBJ here</div>
+                </div>
+                <div class="wire-readout"><span id="model-name">Torus knot · sample</span><span id="model-count">Loading sample…</span></div>
+            </section>
+            <aside class="wire-panel">
+                <p class="panel-kicker">01 / Source geometry</p>
+                <label class="upload-button" for="model-file"><span aria-hidden="true">↥</span> Open a model<input id="model-file" type="file" accept=".stl,.obj"></label>
+                <p class="panel-help">STL · OBJ &nbsp; / &nbsp; or drop onto the viewer<br>Up to 16 MiB · 50,000 faces<br>Your files stay on this device.</p>
+                <button class="text-button" id="sample" type="button">Load sample knot ↗</button>
+                <hr>
+                <p class="panel-kicker">02 / Appearance</p>
+                <label class="control-row" for="wire-color">Line color <input type="color" id="wire-color" value="#69ff75"></label>
+                <label class="control-row" for="opacity">Line opacity <output id="opacity-value">65%</output></label>
+                <input id="opacity" type="range" min="10" max="100" value="65">
+                <label class="control-row" for="grid">Reference grid <input id="grid" type="checkbox" checked></label>
+                <hr>
+                <p class="panel-kicker">03 / View controls</p>
+                <div class="mode-buttons" role="group" aria-label="Drag action"><button id="rotate" type="button" aria-pressed="true">Rotate</button><button id="pan" type="button" aria-pressed="false">Pan</button></div>
+                <div class="view-buttons"><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="reset" type="button">Reset view</button><button id="zoom-in" type="button" aria-label="Zoom in">+</button></div>
+                <p class="panel-help" id="gesture-help">Drag to rotate · Shift-drag to pan<br>Scroll to zoom · Pinch with two fingers<br>Keyboard: arrows to rotate, Shift + arrows to pan, + / − to zoom, R to reset.</p>
+            </aside>
+        </div>
+        <div class="wire-footer"><p id="status" role="status">Ready. Open a model or explore the sample.</p><span>Canvas Sandbox library · WebGL</span></div>
+        <p class="format-note">All edges remain visible through the model. STL shows triangle edges; OBJ preserves polygon outlines. Materials and textures are ignored.</p>
+    </main>
+    <script type="module" src="./wireframe.js"></script>
+</body>
+</html>

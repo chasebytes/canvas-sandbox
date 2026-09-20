@@ -1,5 +1,8 @@
 import { Canvas2DController } from './Canvas2DController.js';
 
+// Split from Canvas2DController so the controller can stay a general-purpose,
+// scene-agnostic animation/sizing primitive while this class owns the
+// scene-specific wiring (DOM observation, lifecycle callbacks, disposal order).
 export class Canvas2DStage {
     #scene;
     #resizeObserver;
@@ -20,6 +23,9 @@ export class Canvas2DStage {
             onRender: (ctx, frame, controller) => scene.render(ctx, frame, controller)
         });
 
+        // ResizeObserver reacts to the canvas's actual box (CSS layout, container
+        // queries, etc.), unlike a window 'resize' listener which only fires for
+        // viewport changes and would miss e.g. a flex/grid item being resized.
         this.#resizeObserver = new ResizeObserver(() => this.resize());
         this.#resizeObserver.observe(canvas);
         this.resize();
@@ -42,6 +48,9 @@ export class Canvas2DStage {
     resize() {
         this.#assertNotDisposed();
         const changed = this.controller.resizeToDisplaySize();
+        // Compared against the stage's own last-notified size, not `changed`,
+        // so the scene still hears about the initial layout (and stays correct
+        // if something ever resizes the controller outside this stage).
         const sceneSizeChanged =
             this.controller.width !== this.#sceneWidth ||
             this.controller.height !== this.#sceneHeight ||

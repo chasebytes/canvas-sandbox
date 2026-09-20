@@ -24,6 +24,8 @@ stage.start();
 window.addEventListener('pagehide', () => stage.dispose(), { once: true });
 
 timeScaleInput.addEventListener('input', () => {
+    // The slider's linear range maps to an exponential speed via 10**value, so one control comfortably
+    // spans from sub-day-per-second to thousands of days per second.
     const daysPerSecond = 10 ** Number(timeScaleInput.value);
     demo.daysPerSecond = daysPerSecond;
     timeScaleValue.value = formatTimeScale(daysPerSecond);

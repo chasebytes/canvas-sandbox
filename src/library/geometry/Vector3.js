@@ -93,6 +93,8 @@ export class Vector3 {
         return this.subtract(other).magnitude;
     }
 
+    // Same zero-length guard as Vector2.normalize(); keeps normal/direction math from
+    // producing NaN when a mesh contains degenerate (zero-area) geometry.
     normalize() {
         const magnitude = this.magnitude;
 

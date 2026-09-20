@@ -2,6 +2,8 @@ import { Backtracker } from '../../library/maze/Backtracker.js';
 import { Prim } from '../../library/maze/Prim.js';
 import { Kruskal } from '../../library/maze/Kruskal.js';
 
+// Pairs each generator class with the UI copy/legend describing it, so page wiring can stay
+// algorithm-agnostic and just look up whichever one is selected.
 export const ALGORITHMS = Object.freeze({
     backtracker: {
         Generator: Backtracker, name: 'Recursive backtracker', shortName: 'Backtracker',

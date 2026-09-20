@@ -34,6 +34,14 @@ Completed mazes can include entrance and exit openings and be exported as PNG or
 
 **Demonstrates:** incremental algorithms, deterministic generation, playback orchestration, disjoint-set construction, shared rendering geometry, and browser-native export.
 
+### [Wireframe Rendering](https://chasebytes.github.io/canvas-sandbox/src/pages/wireframe.html)
+
+Open or drop an ASCII/binary STL or polygon OBJ to explore its wireframe. A generated torus knot is available as a sample. Drag to orbit, Shift/right-drag to pan, and scroll to zoom. Touch supports one-finger rotation and two-finger pan/pinch; focused keyboard controls and view buttons provide alternatives.
+
+The viewer uses this project's own geometry classes and WebGL controller. It renders all unique edges in an orthographic X-ray view: STL triangle edges and OBJ polygon boundaries, without materials or textures. Files are parsed locally in a worker and never uploaded or saved. Imports are limited to 16 MiB, 50,000 faces, 150,000 vertices, and 150,000 unique edges; invalid coordinates, missing vertex references, and faces with repeated vertices are rejected. WebGL 2 is required.
+
+**Demonstrates:** mesh parsing, existing `MeshGeometry` / `Face` / `Edge` reuse, GPU line rendering, orbit controls, worker isolation, and graphics-context restoration.
+
 ## Run locally
 
 Serve the repository root with any static HTTP server. For example, with Python 3:
@@ -59,12 +67,14 @@ src/
     input/              Keyboard and pointer state tracking
     math/               Seeded random-number helpers
     maze/               Maze models, generators, drawing, and SVG serialization
+    wireframe/          STL/OBJ import, mesh preparation, orbit camera, GPU line scene
     index.js            Public library surface
   demo/                 Experiment scenes, renderers, and domain data
   pages/                HTML, styles, controls, and page-level integration
 tests/
   demo/                 Maze and solar-system behavior
   input/                Keyboard-tracker behavior
+  wireframe/            Mesh imports, normalization, and camera behavior
 ```
 
 The ownership chain is intentionally small:
@@ -74,7 +84,7 @@ The ownership chain is intentionally small:
 3. The controller owns sizing, device-pixel-ratio scaling, frame timing, and the animation loop.
 4. The stage forwards `update`, `render`, and `resize` calls, then coordinates cleanup on `pagehide`.
 
-Scenes only require `render`; they can add `update`, `resize`, and `dispose` when needed. The library also includes a WebGL controller and configuration types, although the current experiments use Canvas 2D.
+Scenes only require `render`; they can add `update`, `resize`, and `dispose` when needed. Wireframe Rendering uses `WebGLCanvasStage` and `WebGLCanvasController` instead. Its stage renders on demand and calls scene `initialize` to create or restore GPU resources. `OrbitControls` changes the camera, then requests a frame. Imports return the existing `MeshGeometry` type; `prepareWireframe` caches normalized positions and unique edges without changing the source mesh.
 
 Good starting points are [the landing-page composition](main.js), [Canvas2DStage](src/library/canvas/Canvas2DStage.js), and [SnakeGame](src/demo/SnakeGame.js).
 
@@ -113,13 +123,14 @@ node --test
 - maze connectivity, acyclic structure, boundaries, and invalid dimensions;
 - seeded reproducibility and playback independence;
 - consistent wall geometry across canvas and SVG output; and
-- export openings without mutation of maze state.
+- export openings without mutation of maze state; and
+- STL/OBJ import, invalid-file handling, geometry preservation, and orbit-camera behavior.
 
 Visual rendering, responsive behavior, downloads, and full gameplay are verified interactively in the browser.
 
 ## Project status
 
-Canvas Sandbox is an evolving collection of experiments and a growing shared library. The current showcase includes the flow field, orbital demo, Snake, and Labyrinths. `drawing.html` remains a placeholder for a future experiment.
+Canvas Sandbox is an evolving collection of experiments and a growing shared library. The current showcase includes the flow field, orbital demo, Snake, Labyrinths, and Wireframe Rendering. `drawing.html` remains a placeholder for a future experiment.
 
 ## License
 

@@ -1,3 +1,5 @@
+// Centralizing validation/epsilon logic here keeps error messages and tolerance handling
+// consistent across every primitive instead of each class re-implementing its own checks.
 export const GEOMETRY_EPSILON = 1e-9;
 
 export function nearlyEqual(a, b, epsilon) {

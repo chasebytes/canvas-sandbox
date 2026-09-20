@@ -72,6 +72,8 @@ export class Vector2 {
         return this.subtract(other).magnitude;
     }
 
+    // Returns zero instead of throwing/NaN for a near-zero vector, so callers doing
+    // direction math (e.g. Line2.direction) don't need their own zero-length guard.
     normalize() {
         const magnitude = this.magnitude;
 

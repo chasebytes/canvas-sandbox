@@ -1,3 +1,5 @@
+// distanceAu, orbitalPeriodYears, and diameterKm are real measurements (feeding OrbitalDemo's log-scaled layout);
+// color/accent/phase/rings are illustrative choices for a legible, evenly-spaced scene rather than physical fact.
 export const SOLAR_SYSTEM_PLANETS = Object.freeze([
     {
         name: 'Mercury',

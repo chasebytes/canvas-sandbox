@@ -1,5 +1,7 @@
 import { mazeWallSegments, mazeOpeningMarkers } from './mazeDrawing.js';
 
+// Reusing the same segment/marker generators as canvas drawing guarantees the printed
+// SVG matches what's on screen, instead of maintaining a second wall-geometry implementation.
 /** Standalone, printable vector image; no DOM, fonts, or external resources required. */
 export function mazeToSvg(maze, { openings = false } = {}) {
     const padding = 1;

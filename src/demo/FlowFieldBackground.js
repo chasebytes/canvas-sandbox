@@ -13,8 +13,10 @@ export class FlowFieldBackground {
 
     update(frame, controller) {
         const { width, height } = controller;
+        // Cap the per-frame step so a stalled tab or slow device can't fling particles across the canvas on resume.
         const step = Math.min(frame.deltaTime, 0.04) * 60;
         for (const particle of this.#particles) {
+            // Layered sine/cosine waves stand in for a noise field: cheap, seamless, and animated by just shifting elapsedTime.
             const angle = Math.sin(particle.y * 0.006 + frame.elapsedTime * 0.18) + Math.cos(particle.x * 0.004 - frame.elapsedTime * 0.13);
             particle.vx += Math.cos(angle * 2.1) * 0.012 * step;
             particle.vy += Math.sin(angle * 2.1) * 0.012 * step;
@@ -29,10 +31,12 @@ export class FlowFieldBackground {
                     particle.vy += dy / distance * force;
                 }
             }
+            // Gentle drag keeps velocity bounded without a hard speed cap, so motion stays fluid rather than clipped.
             particle.vx *= 0.985;
             particle.vy *= 0.985;
             particle.x += particle.vx * step;
             particle.y += particle.vy * step;
+            // Wrap at the edges instead of respawning, so the field reads as an endless current rather than a bounded box.
             if (particle.x < -30) particle.x = width + 30;
             if (particle.x > width + 30) particle.x = -30;
             if (particle.y < -30) particle.y = height + 30;
@@ -49,6 +53,7 @@ export class FlowFieldBackground {
         ctx.fillStyle = background;
         ctx.fillRect(0, 0, width, height);
         ctx.save();
+        // 'lighter' sums overlapping colors instead of replacing them, so crossing trails brighten like light rather than occlude like paint.
         ctx.globalCompositeOperation = 'lighter';
         for (const particle of this.#particles) {
             const speed = Math.hypot(particle.vx, particle.vy);
@@ -72,6 +77,7 @@ export class FlowFieldBackground {
         this.#pointer.dispose();
     }
 
+    // seededUnit rather than Math.random: the initial layout is reproducible across loads and never a network/DOM concern.
     #createParticle(index) {
         return {
             x: seededUnit(index * 5 + 1) * window.innerWidth,

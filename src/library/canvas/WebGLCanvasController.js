@@ -1,6 +1,8 @@
 import { CanvasController } from './CanvasController.js';
 import { WebGLCanvasConfiguration } from './WebGLCanvasConfiguration.js';
 
+// WebGL counterpart to Canvas2DController; backs the Wireframe Rendering experiment
+// via WebGLCanvasStage, which renders on demand instead of on the animation loop.
 export class WebGLCanvasController extends CanvasController {
     #contextLostHandler;
     #contextRestoredHandler;
@@ -32,6 +34,9 @@ export class WebGLCanvasController extends CanvasController {
         this.isContextLost = false;
 
         this.#contextLostHandler = event => {
+            // The browser only offers to restore the context if the loss event's
+            // default handling is prevented; without this the context is gone
+            // for good and 'webglcontextrestored' never fires.
             event.preventDefault();
 
             this.isContextLost = true;
@@ -41,6 +46,9 @@ export class WebGLCanvasController extends CanvasController {
         this.#contextRestoredHandler = () => {
             this.isContextLost = false;
 
+            // A restored context is a blank slate — GPU state (clear color,
+            // depth test, viewport) does not survive loss, so it must be
+            // reapplied exactly as it was during construction.
             this.configureContext();
 
             this.onResize(
@@ -62,17 +70,10 @@ export class WebGLCanvasController extends CanvasController {
 
         this.configureContext();
 
-        const width =
-            resolvedConfiguration.width ??
-            canvas.clientWidth;
-
-        const height =
-            resolvedConfiguration.height ??
-            canvas.clientHeight;
-
-        if (width > 0 && height > 0) {
-            this.resize(width, height);
-        }
+        // Reuse the base class's display-size logic instead of duplicating it here;
+        // it already knows how to fall back to clientWidth/clientHeight and skip a
+        // zero-sized canvas.
+        this.resizeToDisplaySize();
     }
 
     get context() {
@@ -119,6 +120,8 @@ export class WebGLCanvasController extends CanvasController {
     }
 
     render(frame) {
+        // Every WebGL call throws (or is a silent no-op) on a lost context, so
+        // rendering is skipped entirely until 'webglcontextrestored' fires.
         if (this.isContextLost) {
             return;
         }
